@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 html{touch-action:manipulation}
 body{margin:0;background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(16px,3vw)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(16px,3vw) 96px}
 header{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .badge{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
 h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 6px;font-weight:800;text-wrap:balance}
@@ -53,12 +53,22 @@ label.tm input{width:20px;height:20px;accent-color:var(--teal)}
 .legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:10px}
 .legend i{flex:1;max-width:260px;height:14px;border-radius:9px;background:linear-gradient(90deg,var(--cell),var(--tc),var(--tcd))}
 .legend span b{color:var(--ink)}
+.legend[hidden]{display:none}
+.key{font-size:14px;color:var(--mute);margin:0 0 8px}
+.ax-x .dn{display:none}
+.ptw.wide{grid-template-columns:auto 640px;overflow-x:auto}
+.ies{display:grid;gap:4px;margin:0 0 10px;font-size:13px}
+.ies div{display:grid;grid-template-columns:2.2em minmax(0,1fr) 4.2em;gap:6px;align-items:center}
+.ies i{display:block;height:14px;border-radius:7px;background:#e0675a}
+.ies i.core{background:#a3301f}
+.ies span{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ies p{margin:2px 0 0;color:var(--mute)}
 .pt{display:grid;gap:3px}
 .cell{container-type:inline-size;position:relative;aspect-ratio:1;border:0;border-radius:8px;background:var(--cell);color:var(--ink);font:inherit;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .4s}
 .cell .s{font-weight:800;font-size:clamp(13px,34cqi,19px);line-height:1;position:relative;z-index:1}
 .cell .s sup{font-size:.62em;font-weight:600}
-.cell .v{font-size:13px;line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums;position:relative;z-index:1;white-space:nowrap}
-@container (max-width:33px){.cell .v{display:none}}
+.cell .v{font-size:clamp(11px,29cqi,13px);line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums;position:relative;z-index:1;white-space:nowrap}
+@container (max-width:30px){.cell .v{display:none}}
 .cell.dim,.cell.ph{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
 .cell.dim .s,.cell.ph .s{font-weight:600}
 .cell.ml{outline:2px dashed light-dark(#7a6a3a,#e0b07a);outline-offset:-3px}
@@ -101,7 +111,7 @@ td:first-child{font-weight:600}
 .fb.bad{border-color:var(--no);background:color-mix(in oklab,var(--no) 9%,var(--card))}
 .fb.tip{border-color:#e6a817;background:color-mix(in oklab,#e6a817 10%,var(--card))}
 .foot{color:var(--mute);font-size:13px;margin-top:22px}
-@media(max-width:600px){.logo{display:none}.chip{padding:8px 11px;font-size:14px}.seg{width:100%}.seg button{flex:1;padding:8px 6px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}}
+@media(max-width:600px){.ax-y span{display:none}.ax-x .dn{display:inline}.wedge.v{width:16px}.ptw{gap:4px}.pt{gap:2px}.logo{display:none}.chip{padding:8px 11px;font-size:14px}.seg{width:100%}.seg button{flex:1;padding:8px 6px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td:first-child{display:block;font-size:15px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.stack td:first-child::before{content:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -131,11 +141,12 @@ td:first-child{font-weight:600}
       </div>
       <label class="tm"><input type="checkbox" id="tmOn"> Show transition metals</label>
     </div>
-    <div class="ptw"><div></div><div class="ax ax-x"><span id="lx"></span><div class="wedge" id="wx"></div></div><div class="ax ax-y"><span id="ly"></span><div class="wedge v" id="wy"></div></div><div class="pt" id="pt"></div></div>
+    <p class="key">Read the arrows: the thick, dark end points to larger values (for electron affinity, more energy released).</p>
+    <div class="ptw" id="ptw"><div></div><div class="ax ax-x"><span id="lx"></span><div class="wedge" id="wx"></div></div><div class="ax ax-y"><span id="ly"></span><div class="wedge v" id="wy"></div></div><div class="pt" id="pt"></div></div>
     <div class="legend"><span id="lgLo"></span><i></i><span id="lgHi"></span></div>
     <div class="note" id="note"></div>
   </div>
-  <div class="card det" id="det" aria-live="polite"></div>
+  <div class="card det" id="det"></div>
 </div>
 
 <section class="card">
@@ -150,12 +161,12 @@ td:first-child{font-weight:600}
   <div class="scroll"><table class="stack">
     <thead><tr><th>Trend</th><th>Across a period →</th><th>Down a group ↓</th><th>Cation vs. its atom</th><th>Anion vs. its atom</th></tr></thead>
     <tbody>
-      <tr><td>Size (radius)</td><td>Decreases</td><td>Increases</td><td>Smaller (loses its outer shell or electrons; same protons, fewer electrons)</td><td>Larger (same shell, more electron–electron repulsion)</td></tr>
-      <tr><td>Ionization energy</td><td>Increases</td><td>Decreases</td><td>Higher: IE₂ &gt; IE₁, and a huge jump once a core electron must go</td><td>Lower: X⁻ gives up its extra electron easily (energy = −EA)</td></tr>
-      <tr><td>Electron affinity</td><td>More negative (toward the halogens)</td><td>Less negative</td><td>Very negative: X⁺ + e⁻ → X releases IE₁</td><td>Positive (uphill): an anion repels another electron</td></tr>
-      <tr><td>Electronegativity</td><td>Increases</td><td>Decreases</td><td>Pulls harder; small, highly charged cations polarize neighbors</td><td>Pulls less; large anions are easily polarized</td></tr>
-      <tr><td>Effective nuclear charge</td><td>Increases</td><td>About the same</td><td>Jumps up (old core is now the outside: Na 1 → Na⁺ 9)</td><td>Same Z<sub>eff</sub>, shared by more electrons</td></tr>
-      <tr><td>Metallic character</td><td>Decreases</td><td>Increases</td><td>Metals form cations (charge = group number for groups 1, 2, 13)</td><td>Nonmetals form anions (charge = group − 18)</td></tr>
+      <tr><td>Size (radius)</td><td data-l="Across a period"><span>Decreases</span></td><td data-l="Down a group"><span>Increases</span></td><td data-l="Cation vs. atom"><span>Smaller (same protons, fewer electrons; most main-group metals lose their whole outer shell)</span></td><td data-l="Anion vs. atom"><span>Larger (same shell, more electron–electron repulsion)</span></td></tr>
+      <tr><td>Ionization energy</td><td data-l="Across a period"><span>Increases</span></td><td data-l="Down a group"><span>Decreases</span></td><td data-l="Cation vs. atom"><span>Higher: IE₂ &gt; IE₁, and a huge jump once a core electron must go</span></td><td data-l="Anion vs. atom"><span>Lower: X⁻ gives up its extra electron easily (energy = −EA)</span></td></tr>
+      <tr><td>Electron affinity</td><td data-l="Across a period"><span>More negative (toward the halogens)</span></td><td data-l="Down a group"><span>Less negative</span></td><td data-l="Cation vs. atom"><span>Very negative: X⁺ + e⁻ → X releases IE₁</span></td><td data-l="Anion vs. atom"><span>Positive (uphill): an anion repels another electron</span></td></tr>
+      <tr><td>Electronegativity</td><td data-l="Across a period"><span>Increases</span></td><td data-l="Down a group"><span>Decreases</span></td><td data-l="Cation vs. atom"><span>Pulls harder; small, highly charged cations polarize neighbors</span></td><td data-l="Anion vs. atom"><span>Pulls less; large anions are easily polarized</span></td></tr>
+      <tr><td>Effective nuclear charge</td><td data-l="Across a period"><span>Increases</span></td><td data-l="Down a group"><span>About the same</span></td><td data-l="Cation vs. atom"><span>Jumps up when the outer shell is lost (Na 1 → Na⁺ 9)</span></td><td data-l="Anion vs. atom"><span>Same Z<sub>eff</sub>, more electron–electron repulsion</span></td></tr>
+      <tr><td>Metallic character</td><td data-l="Across a period"><span>Decreases</span></td><td data-l="Down a group"><span>Increases</span></td><td data-l="Cation vs. atom"><span>Metals form cations (groups 1 and 2: charge = group number; group 13: group − 10, so Al³⁺)</span></td><td data-l="Anion vs. atom"><span>Nonmetals form anions (charge = group − 18)</span></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -165,11 +176,11 @@ td:first-child{font-weight:600}
   <p class="sub">Two choices, one rule. Use the table above if you need it.</p>
   <div class="q" id="qq"></div>
   <div class="opts" id="qo"></div>
-  <div id="qf"></div>
+  <div id="qf" aria-live="polite"></div>
   <div class="qbar"><button class="btn hint" id="qh">💡 Hint</button><button class="btn next" id="qn">New question</button><span class="score" id="qs"></span></div>
 </section>
 
-<p class="foot">Data: radii in pm (metallic radius for metals, covalent radius for nonmetals; ionic radii are Shannon 6-coordinate values, N³⁻ 4-coordinate, P³⁻ and As³⁻ older textbook values). Ionization energies are from the NIST Atomic Spectra Database; electron affinities and Pauling electronegativities match the CRC Handbook of Chemistry and Physics tables. Energies in kJ/mol; electron affinity is the energy change, so negative means energy is released. Electronegativity on the Pauling scale. Z<sub>eff</sub> uses the simple rule Z − core electrons (main group only). Values are rounded and can differ slightly from your textbook's table.</p>
+<p class="foot">Data: radii in pm. Metals: metallic radii. Nonmetals: covalent radii as in OpenStax Chemistry 2e (the CRC's newer covalent set is up to 10 pm smaller for O and F). Ionic radii: Shannon effective radii, 6-coordinate (the CRC table), high-spin for Mn²⁺, Fe²⁺, Fe³⁺, Co²⁺ and Cr²⁺; N³⁻ 4-coordinate; As³⁻ is an older textbook value. Ionization energies (IE₁ to IE₄) are from the NIST Atomic Spectra Database; electron affinities and Pauling electronegativities match the CRC Handbook of Chemistry and Physics tables. Energies in kJ/mol; electron affinity is the energy change, so negative means energy is released. Electronegativity on the Pauling scale. Z<sub>eff</sub> uses the simple rule Z − core electrons (main group only). Values are rounded and can differ slightly from your textbook's table.</p>
 </main>
 
 <script>
@@ -224,7 +235,7 @@ const RAW=`1 H Hydrogen 1 1 37 1312 . -73 2.20
 47 Ag Silver 5 11 144 731 2070 -126 1.93 1:115
 48 Cd Cadmium 5 12 151 868 1631 x 1.69 2:95
 49 In Indium 5 13 167 558 1821 -37 1.78 3:80
-50 Sn Tin 5 14 140 709 1412 -107 1.96 2:118,4:69
+50 Sn Tin 5 14 140 709 1412 -107 1.96 2:102,4:69
 51 Sb Antimony 5 15 140 834 1595 -103 2.05
 52 Te Tellurium 5 16 137 869 1790 -190 2.10 . -2:221
 53 I Iodine 5 17 133 1008 1846 -295 2.66 . -1:220
@@ -251,8 +262,12 @@ const num=s=>s===undefined||s==='.'||s===''?null:s==='x'?'x':+s;
 const ions=s=>!s||s==='.'?[]:s.split(',').map(p=>{const[q,r]=p.split(':');return{q:+q,r:+r}});
 const EL=RAW.split('\n').map(l=>{const f=l.trim().split(/\s+/);return{z:+f[0],sym:f[1],name:f[2],per:+f[3],grp:+f[4],r:num(f[5]),ie1:num(f[6]),ie2:num(f[7]),ea:num(f[8]),en:num(f[9]),cat:ions(f[10]),an:ions(f[11])}});
 const BY={};EL.forEach(e=>BY[e.sym]=e);
+// IE3,IE4 (kJ/mol) from the NIST Atomic Spectra Database
+const IE34=Object.fromEntries('1:, 2:, 3:11815, 4:14849,21007 5:3660,25026 6:4620,6223 7:4578,7475 8:5300,7469 9:6050,8411 10:6119,9377 11:6910,9546 12:7733,10543 13:2745,11578 14:3232,4356 15:2914,4964 16:3363,4556 17:3840,5137 18:3930,5749 19:4419,5878 20:4912,6491 21:2389,7091 22:2653,4175 23:2828,4507 24:2987,4743 25:3248,4941 26:2957,5298 27:3232,4947 28:3395,5299 29:3555,5536 30:3833,5748 31:2965,6102 32:3286,4411 33:2735,4839 34:3058,4144 35:3365,4610 36:3458,4906 37:3787,5037 38:4138,5430 39:1980,5848 40:2236,3321 41:2416,3629 42:2618,3891 43:2851,3956 44:2747,4342 45:2997,4052 46:3177,4438 47:3358,4728 48:3615,4921 49:2706,5350 50:2943,3931 51:2443,4226 52:2686,3610 53:2853,3894 54:2996,4072 55:3203,4149 56:3458,4535 57:1850,4819 72:2176,3220 73:2229,3377 74:2509,3686 75:2605,3773 76:2412,3956 77:2702,3859 78:2798,4149 79:2895,4342 80:3328,4684 81:2880,4934 82:3081,4084 83:2467,4378 84:2634,3473 85:2565,3826 86:2837,3560'.split(' ').map(x=>{const[z,v]=x.split(':');return[+z,v?v.split(',').map(n=>n===''?null:+n):[]]}));
+EL.forEach(e=>{const m=IE34[e.z]||[];e.ie3=m[0]??null;e.ie4=m[1]??null});
 const P7='Fr Ra Ac Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
-const METALLOID=new Set(['B','Si','Ge','As','Sb','Te']);
+const METALLOID=new Set(['B','Si','Ge','As','Sb','Te','At']);
+const NONMETAL=new Set(['H','C','N','O','F','P','S','Cl','Se','Br','I']);
 const isMain=e=>e.grp<=2||e.grp>=13;
 
 // ---------- electron configurations ----------
@@ -290,44 +305,44 @@ const T={
   get(e,s){if(s==='neutral')return e.r?{v:e.r,t:e.r,q:0}:null;const io=s==='cation'?mainCat(e):mainAn(e);return io?{v:io.r,t:io.r,q:io.q}:null},
   arr:{neutral:['dec','inc'],cation:['dec','inc'],anion:['dec','inc']},dir:{neutral:['decreases','increases'],cation:['decreases (Na⁺ > Mg²⁺ > Al³⁺)','increases'],anion:['decreases (N³⁻ > O²⁻ > F⁻)','increases']},
   note:{neutral:'<p><b>Atomic radius</b> grows <b>down a group</b> (each period adds an electron shell) and shrinks <b>across a period</b> (more protons in the same shell, so a bigger Z<sub>eff</sub> pulls the electrons in). Largest: lower left. Smallest: upper right.</p><p>Each ring is drawn to scale. Switch to Cation or Anion and watch the rings change.</p>',
-   cation:'<p><b>Every cation is smaller than its atom.</b> A main-group metal loses its whole outer shell (Na [Ne]3s¹ → Na⁺ [Ne]), and the same 11 protons now pull on only 10 electrons. Higher charge, smaller ion: Na⁺ 102 &gt; Mg²⁺ 72 &gt; Al³⁺ 54 pm. Down a group, cations still get bigger.</p>',
-   anion:'<p><b>Every anion is bigger than its atom.</b> The new electrons go into the same shell, so the proton pull stays the same while electron–electron repulsion grows and the cloud spreads out (Cl 99 → Cl⁻ 181 pm). Across: N³⁻ &gt; O²⁻ &gt; F⁻. Down: bigger.</p><p>Across a whole period the sizes jump: cations lost a shell and anions kept theirs, so Al³⁺ (54 pm) sits next to P³⁻ (212 pm).</p>'}},
+   cation:'<p><b>Every cation is smaller than its atom.</b> Most main-group metals lose their whole outer shell (Na [Ne]3s¹ → Na⁺ [Ne]), and the same 11 protons now pull on only 10 electrons. Higher charge, smaller ion: Na⁺ 102 &gt; Mg²⁺ 72 &gt; Al³⁺ 54 pm. Down a group, cations still get bigger.</p>',
+   anion:'<p><b>Every anion is bigger than its atom.</b> The new electrons go into the same shell, so the proton pull stays the same while electron–electron repulsion grows and the cloud spreads out (Cl 99 → Cl⁻ 181 pm). Across: N³⁻ &gt; O²⁻ &gt; F⁻. Down: bigger.</p><p>Across a whole period the sizes jump: cations lost a shell and anions kept theirs, so Al³⁺ (54 pm, see the Cation view) sits next to P³⁻ (212 pm).</p>'}},
  ie:{label:'Ionization energy',c:'#e0675a',cd:'#ff9486',dk:'#a3301f',unit:'kJ/mol',lo:'easier to remove',hi:'harder to remove',
   get(e,s){if(s==='neutral')return e.ie1!==null?{v:e.ie1,t:kc(e.ie1),q:0}:null;
    if(s==='cation')return e.ie2!==null?{v:e.ie2,t:kc(e.ie2),q:1}:null;
    return typeof e.ea==='number'&&e.ea<0?{v:-e.ea,t:kc(-e.ea),q:-1}:null},
   arr:{neutral:['inc','dec'],cation:['inc','dec'],anion:['inc','dec']},dir:{neutral:['increases','decreases'],cation:['spikes at group 1, then mostly rises','decreases'],anion:['increases toward group 17','decreases']},
   note:{neutral:'<p><b>First ionization energy (IE₁)</b> is the energy to remove one electron from the atom. It rises across a period and falls down a group: the closer and more tightly held the outer electron, the harder it is to pull off.</p><p>Watch for the small dips at group 13 (a p electron is easier to remove than an s) and group 16 (a paired p electron is pushed by its partner).</p>',
-   cation:'<p>This map shows <b>IE₂</b>, the energy to take a second electron from X⁺. It is always bigger than IE₁, because the electron now leaves a positive ion.</p><p>The hot group 1 cells are the <b>core jump</b>: Na⁺ is already [Ne], so its next electron comes from a full inner shell (Na: 496 → 4,562 kJ/mol). The same jump hits Mg at IE₃ and Al at IE₄.</p>',
+   cation:'<p>This map shows <b>IE₂</b>, the energy to remove the next electron from X⁺ (X⁺ → X²⁺ + e⁻). It is always bigger than IE₁, because the electron now leaves a positive ion. Not every X⁺ here is a common ion (F⁺, Ne⁺); the map just shows what a second removal costs.</p><p>The hot group 1 cells are the <b>core jump</b>: Na⁺ is already [Ne], so its next electron comes from a full inner shell (Na: 496 → 4,562 kJ/mol). The same jump hits Mg at IE₃ and Al at IE₄: tap Mg or Al to see the bars.</p>',
    anion:'<p>Taking an electron <b>from an anion</b> (X⁻ → X + e⁻) is the easiest removal of all: the extra electron is loosely held. The energy equals the electron affinity with its sign flipped (Cl⁻: 349 kJ/mol, compared with 1,251 for a Cl atom).</p><p>Gray cells: that X⁻ ion is not stable on its own.</p>'}},
  ea:{label:'Electron affinity',c:'#8a6ee0',cd:'#b9a6ff',dk:'#4b2fa8',unit:'kJ/mol',lo:'less released',hi:'more released',
   get(e,s){if(s==='neutral')return typeof e.ea==='number'?{v:-e.ea,t:kc(e.ea),q:0}:null;
    if(s==='cation')return e.ie1!==null?{v:e.ie1,t:kc(-e.ie1),q:1}:null;
    return typeof e.ea==='number'&&e.ea<0&&e.grp>=13?{v:50,t:'+',q:-1}:null},
   arr:{neutral:['inc','dec'],cation:['inc','dec'],anion:['flat','flat']},dir:{neutral:['more negative (toward the halogens)','less negative'],cation:['more negative','less negative'],anion:['always positive (uphill)','always positive']},
-  note:{neutral:'<p><b>Electron affinity (EA)</b> is the energy change when an atom gains an electron. More negative means more energy released: the atom wants the electron more. EA gets more negative across a period and less negative down a group, with exceptions.</p><p>Gray: groups 2, 15 (N) and 18 hold no extra electron (EA ≥ 0). Cl (−349) beats F (−328) because F is so small that the added electron crowds its neighbors.</p>',
+  note:{neutral:'<p><b>Electron affinity (EA)</b> is the energy change when an atom gains an electron. More negative means more energy released: the atom wants the electron more. EA gets more negative across a period and less negative down a group, with exceptions.</p><p>Gray: Be, Mg, N, the noble gases, and Mn, Zn, Cd and Hg do not hold an extra electron (EA ≥ 0). Cl (−349) beats F (−328) because F is so small that the added electron crowds its neighbors.</p>',
    cation:'<p>A <b>cation</b> grabbing an electron is very favorable: X⁺ + e⁻ → X releases exactly IE₁ (Na⁺ + e⁻ → Na: −496 kJ/mol). That is far more negative than any neutral atom\'s EA, because the electron is drawn to a positive ion.</p>',
    anion:'<p>Adding another electron <b>to an anion</b> always takes energy: the negative ion pushes the electron away, so every cell here is “+” (uphill). Example: O⁻ + e⁻ → O²⁻ is roughly +750 kJ/mol.</p><p>So why do O²⁻ and N³⁻ exist? Only inside ionic solids, where the lattice energy pays that cost.</p>'}},
  en:{label:'Electronegativity',c:'#e6a817',cd:'#ffcc4d',dk:'#9a6a00',unit:'Pauling',lo:'weaker pull',hi:'stronger pull',
   get(e,s){if(e.en===null)return null;if(s==='neutral')return{v:e.en,t:e.en.toFixed(2),q:0};
-   const io=s==='cation'?mainCat(e):mainAn(e);return io?{v:e.en,t:e.en.toFixed(2)+(s==='cation'?'↑':'↓'),q:io.q}:null},
+   const io=s==='cation'?mainCat(e):mainAn(e);return io?{v:e.en,t:e.en.toFixed(2),q:io.q}:null},
   arr:{neutral:['inc','dec'],cation:['inc','dec'],anion:['inc','dec']},dir:{neutral:['increases','decreases'],cation:['pull rises with + charge','decreases'],anion:['pull drops with − charge','decreases']},
   note:{neutral:'<p><b>Electronegativity (EN)</b> is how hard an atom pulls on shared electrons in a bond. It rises across a period and falls down a group; F (3.98) is the highest. Noble gases are left out.</p>',
-   cation:'<p>EN values are for neutral atoms (shown here), but charge changes the pull. <b>A cation pulls harder than its atom (↑)</b>: more protons per electron. Small, highly charged cations such as Be²⁺ and Al³⁺ pull so hard they distort a neighbor\'s electrons, giving their compounds covalent character (AlCl₃ is more covalent than NaCl).</p>',
-   anion:'<p><b>An anion pulls less than its atom (↓)</b>: it already holds extra electrons and gives electron density away more easily. Big anions like I⁻ have loose, easily distorted (polarizable) clouds; small F⁻ does not.</p>'}},
+   cation:'<p>Cells show the neutral-atom EN for each element that forms a cation; EN is not tabulated for ions, but charge changes the pull. <b>A cation pulls harder than its atom</b>: more protons per electron. Small, highly charged cations such as Be²⁺ and Al³⁺ pull so hard they distort a neighbor\'s electrons, giving their compounds covalent character (AlCl₃ is more covalent than NaCl).</p>',
+   anion:'<p>Cells show the neutral-atom EN for each element that forms an anion. <b>An anion pulls less than its atom</b>: it already holds extra electrons and gives electron density away more easily. Big anions like I⁻ have loose, easily distorted (polarizable) clouds; small F⁻ does not.</p>'}},
  zeff:{label:'Effective nuclear charge',c:'#3d7fe0',cd:'#7fb0ff',dk:'#1a4697',unit:'Zeff',lo:'weaker pull',hi:'stronger pull',
   get(e,s){if(!isMain(e))return null;if(s==='neutral')return{v:zeff(e.z,0),t:zeff(e.z,0),q:0};
    const io=s==='cation'?mainCat(e):mainAn(e);if(!io)return null;const z=zeff(e.z,io.q);return z===null?null:{v:z,t:z,q:io.q}},
   arr:{neutral:['inc','flat'],cation:['inc','flat'],anion:['inc','flat']},dir:{neutral:['increases (1 → 8)','about the same'],cation:['increases','about the same'],anion:['increases','about the same']},
-  note:{neutral:'<p><b>Effective nuclear charge</b> (Z<sub>eff</sub> ≈ Z − core electrons) is the pull the outer electrons feel. It rises across a period (1 → 8) and stays about the same down a group. This one number explains the size, IE and EN trends. Main group only.</p>',
-   cation:'<p>A main-group cation loses its whole outer shell, so its new outer electrons are the old core: <b>Na Z<sub>eff</sub> 1 → Na⁺ 9</b>. That is why cations are small and hold their next electron so tightly (the IE₂ jump).</p>',
-   anion:'<p>An anion keeps the same shell and the same simple Z<sub>eff</sub> (Cl and Cl⁻ are both 7), but that pull is now shared by more electrons that repel each other. Each electron is held less tightly, so the anion is bigger and loses an electron more easily.</p>'}},
- metal:{label:'Metallic character',c:'#b0793a',cd:'#e0b07a',dk:'#6e4519',unit:'',lo:'nonmetal',hi:'metal',
-  get(e,s){if(s==='neutral')return e.en!==null?{v:4-e.en,t:'',q:0}:null;const io=s==='cation'?mainCat(e):mainAn(e);
+  note:{neutral:'<p><b>Effective nuclear charge</b> (Z<sub>eff</sub> ≈ Z − core electrons) is the pull the outer electrons feel. It rises across a period (1 → 8) and stays about the same down a group. It explains the trends across a period; down a group Z<sub>eff</sub> barely changes, and the added shells (more distance) cause those trends. Main group only.</p>',
+   cation:'<p>Most main-group cations lose their whole outer shell, so their new outer electrons are the old core: <b>Na Z<sub>eff</sub> 1 → Na⁺ 9</b>. That is why cations are small and hold their next electron so tightly (the IE₂ jump).</p><p>Li⁺ and Be²⁺ are lower (3, 4) because only the 1s shell is left. Tl⁺, Sn²⁺, Pb²⁺ and Bi³⁺ keep their outer s electrons, so their Z<sub>eff</sub> does not change. Ga³⁺ and In³⁺ are gray: the simple rule does not handle an outer d shell.</p>',
+   anion:'<p>An anion keeps the same shell and the same simple Z<sub>eff</sub> (Cl and Cl⁻ are both 7), but the extra electron adds electron–electron repulsion. Each outer electron is held less tightly, so the anion is bigger and loses an electron more easily.</p>'}},
+ metal:{label:'Metallic character',c:'#b0793a',cd:'#e0b07a',dk:'#6e4519',unit:'',lo:'nonmetal',hi:'metal',lh:{cation:['smaller charge','larger charge'],anion:['smaller charge','larger charge']},
+  get(e,s){if(s==='neutral'){if(e.en===null)return null;const v=NONMETAL.has(e.sym)?Math.min(4-e.en,1.85):METALLOID.has(e.sym)?2.05+(2.2-e.en)*.5:2.3+Math.max(0,2.5-e.en);return{v,t:'',q:0}}const io=s==='cation'?mainCat(e):mainAn(e);
    return io?{v:Math.abs(io.q),t:(io.q>0?'+':'−')+Math.abs(io.q),q:io.q}:null},
   arr:{neutral:['dec','inc'],cation:['inc','flat'],anion:['dec','flat']},dir:{neutral:['decreases','increases'],cation:['charge +1 → +3 (groups 1, 2, 13)','same charge'],anion:['charge −3 → −1 (groups 15–17)','same charge']},
-  note:{neutral:'<p><b>Metallic character</b> (how easily an atom gives up electrons) rises down a group and falls across a period, so it follows low IE and low EN. Dashed outlines mark the metalloids along the staircase.</p>',
-   cation:'<p><b>Metals form cations.</b> Main-group charge = group number (Na⁺, Mg²⁺, Al³⁺). Heavier p-block metals often lose only their p electrons (Tl⁺, Sn²⁺, Pb²⁺), and many transition metals have more than one charge (Fe²⁺ and Fe³⁺; tap them).</p>',
+  note:{neutral:'<p><b>Metallic character</b> (how easily an atom gives up electrons) rises down a group and falls across a period, so it follows low IE and low EN. Dashed outlines mark the metalloids along the staircase. Shading is estimated from electronegativity within each class (metals darkest, then metalloids, then nonmetals).</p>',
+   cation:'<p><b>Metals form cations.</b> Groups 1 and 2: charge = group number (Na⁺, Mg²⁺). Group 13: group number − 10 (Al³⁺). Heavier p-block metals often lose only their p electrons (Tl⁺, Sn²⁺, Pb²⁺), and many transition metals have more than one charge (Fe²⁺ and Fe³⁺; tap them).</p>',
    anion:'<p><b>Nonmetals form anions</b> by gaining electrons to match the next noble gas: charge = group − 18 (N³⁻, O²⁻, F⁻). The colour shows the size of the charge.</p>'}}
 };
 const ORDER=['size','ie','ea','en','zeff','metal'];
@@ -369,7 +384,7 @@ function render(){
   const C=cols(),pt=$('pt');pt.style.gridTemplateColumns=`repeat(${C.length},minmax(0,1fr))`;
   const vis=EL.filter(e=>C.includes(e.grp));
   const vals=vis.map(e=>tr.get(e,st.s)).filter(x=>x&&typeof x.v==='number').map(x=>x.v);
-  const lo=Math.min(...vals),hi=Math.max(...vals);
+  const lo=Math.min(...vals),hi=Math.max(...vals);const hadFocus=pt.contains(document.activeElement);const UN=tr.unit&&tr.unit!=='Zeff'&&tr.unit!=='Pauling'?' '+tr.unit:'';
   let h='';
   for(let p=1;p<=7;p++)for(const g of C){
     if(p===7){const sym=P7[g-1];h+=`<div class="cell ph" aria-hidden="true"><span class="s">${sym}</span></div>`;continue}
@@ -381,20 +396,28 @@ function render(){
     if(st.t==='size'&&d){const pc=Math.round(d.v/270*92);ring=`<span class="ring" style="width:${pc}%;height:${pc}%"></span>`}
     if(st.t==='metal'&&st.s==='neutral'&&METALLOID.has(e.sym))cls+=' ml';
     if(e.sym===st.sel)cls+=' sel';
-    h+=`<button class="${cls}" style="${bg}" data-e="${e.sym}" aria-label="${e.name}${d&&v!==''?', '+String(v).replace(/<[^>]+>/g,''):''}">${ring}<span class="s">${sp(e.sym,st.s==='neutral'?0:q)}</span>${v!==''?`<span class="v">${v}</span>`:''}</button>`;
+    const ionTxt=st.s!=='neutral'&&q?` ion ${Math.abs(q)>1?Math.abs(q):''}${q>0?'+':'−'}`:'';
+    const lab=`${e.name}${ionTxt}${d&&v!==''?', '+(v==='+'?'energy required':String(v).replace('−','minus ')+UN):d?'':', no value'}`;
+    h+=`<button class="${cls}" style="${bg}" data-e="${e.sym}" data-r="${p}" data-c="${C.indexOf(g)}" tabindex="${e.sym===st.sel?0:-1}"${e.sym===st.sel?' aria-current="true"':''} aria-label="${lab}">${ring}<span class="s">${sp(e.sym,st.s==='neutral'?0:q)}</span>${v!==''?`<span class="v">${v}</span>`:''}</button>`;
   }
-  pt.innerHTML=h;
+  pt.innerHTML=h;pt.classList.toggle('tm',st.tm);$('ptw').classList.toggle('wide',st.tm&&document.documentElement.clientWidth<600);
+  if(hadFocus)pt.querySelector('.sel')?.focus();
   const dir=tr.dir[st.s];
-  $('lx').innerHTML=`<b>Across a period:</b> ${dir[0]}`;$('ly').innerHTML=`<b>Down a group:</b> ${dir[1]}`;
+  $('lx').innerHTML=`<b>Across a period:</b> ${dir[0]}<span class="dn"><br><b>Down a group:</b> ${dir[1]}</span>`;$('ly').innerHTML=`<b>Down a group:</b> ${dir[1]}`;
   wedge($('wx'),tr.arr[st.s][0],'x');wedge($('wy'),tr.arr[st.s][1],'y');
   const ext=vis.map(e=>({e,d:tr.get(e,st.s)})).filter(x=>x.d&&typeof x.d.v==='number'&&x.d.t!==''&&x.d.t!=='+');
-  const mn=ext.reduce((a,x)=>!a||x.d.v<a.d.v?x:a,null),mx=ext.reduce((a,x)=>!a||x.d.v>a.d.v?x:a,null),un=tr.unit&&tr.unit!=='Zeff'&&tr.unit!=='Pauling'?' '+tr.unit:'';
+  const mn=ext.reduce((a,x)=>!a||x.d.v<a.d.v?x:a,null),mx=ext.reduce((a,x)=>!a||x.d.v>a.d.v?x:a,null),un=UN;const LH=(tr.lh&&tr.lh[st.s])||[tr.lo,tr.hi];
   const tag=x=>x?`: <b>${sp(x.e.sym,st.s==='neutral'?0:x.d.q)} ${x.d.t}${un}</b>`:'';
-  $('lgLo').innerHTML=tr.lo+(hi>lo?tag(mn):'');$('lgHi').innerHTML=tr.hi+(hi>lo?tag(mx):'');
+  $('lgLo').innerHTML=LH[0]+(hi>lo?tag(mn):'');$('lgHi').innerHTML=LH[1]+(hi>lo?tag(mx):'');document.querySelector('.legend').hidden=!(hi>lo);
   $('note').innerHTML=tr.note[st.s];
   detail();
 }
 
+function ieBars(e){const v=[e.ie1,e.ie2,e.ie3,e.ie4].filter(x=>x!==null);if(!v.length)return'';const mx=Math.max(...v);
+  const val=isMain(e)&&e.grp<=13?(e.grp>2?e.grp-10:e.grp):0,sub=['₁','₂','₃','₄'];
+  const rows=v.map((x,i)=>`<div><b>IE${sub[i]}</b><i class="${val&&i===val?'core':''}" style="width:${Math.max(2,x/mx*100)}%"></i><span>${x.toLocaleString('en-US')}</span></div>`).join('');
+  const note=val&&val<v.length?`<p>The big jump at IE${sub[val]}: ${e.sym} has ${val} valence electron${val>1?'s':''}, so electron ${val+1} must come from a full inner shell.</p>`:'';
+  return`<div class="ies" role="img" aria-label="Successive ionization energies of ${e.name} in kJ/mol: ${v.join(', ')}">${rows}<p>Successive ionization energies, kJ/mol (NIST)</p>${note}</div>`}
 function detail(){
   const e=BY[st.sel];const sp2=[{sym:e.sym,q:0,r:e.r}].concat(e.cat.map(i=>({sym:e.sym,q:i.q,r:i.r})),e.an.map(i=>({sym:e.sym,q:i.q,r:i.r})));
   const withR=sp2.filter(x=>x.r);
@@ -410,12 +433,13 @@ function detail(){
   if(c0&&e.r){why=`<b>${sp(e.sym,c0.q)}</b> has ${e.z} protons but only ${e.z-c0.q} electrons${lostShell(e.z,c0.q)?', and it lost its whole outer shell':''}, so the nucleus pulls the cloud in: ${Math.round((e.r-c0.r)/e.r*100)}% smaller than the atom.`}
   else if(a0&&e.r){why=`<b>${sp(e.sym,a0.q)}</b> has the same ${e.z} protons holding ${e.z-a0.q} electrons in the same shell. More electron–electron repulsion spreads the cloud: ${Math.round((a0.r-e.r)/e.r*100)}% bigger than the atom.`}
   else if(e.sym==='H')why='Hydrogen can go either way: H⁺ is a bare proton (far smaller than any atom), and H⁻ (hydride) is large because one proton holds two electrons.';
-  else if(e.grp===18)why='Noble gases have full shells, a high IE and no electron affinity, so they rarely form ions.';
-  else why='This element does not form a common simple ion in CHEM 1A, so it shows as gray in the cation and anion views.';
+  else if(e.grp===18)why='Noble gases have full shells, a high IE and no favorable electron affinity (EA ≥ 0), so they rarely form ions.';
+  else why='This element does not form a common simple ion in CHEM 1A, so it is gray in the size, electronegativity, Z<sub>eff</sub> and charge views for ions.';
   $('det').innerHTML=`<h2>${e.name}</h2><p class="meta">${e.sym} · Z = ${e.z} · group ${e.grp}, period ${e.per}</p>
    ${H?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Atom and ion sizes to scale">${svg}</svg>`:''}
    <div class="sp">${rows}</div>
-   <div class="kv"><div>IE₁<b>${kj(e.ie1)}</b></div><div>IE₂ (from ${e.sym}⁺)<b>${kj(e.ie2)}</b></div><div>EA (kJ/mol)<b>${ea}</b></div><div>EN<b>${e.en===null?'—':e.en.toFixed(2)}</b></div></div>
+   ${ieBars(e)}
+   <div class="kv"><div>EA (kJ/mol)<b>${ea}</b></div><div>EN<b>${e.en===null?'—':e.en.toFixed(2)}</b></div></div>
    <p class="why">${why}</p>`;
 }
 
@@ -426,6 +450,9 @@ function autoTm(){if(userTm)return;const want=document.documentElement.clientWid
 addEventListener('resize',autoTm);
 $('tmOn').addEventListener('change',ev=>{userTm=true;st.tm=ev.target.checked;if(!st.tm&&!isMain(BY[st.sel]))st.sel='Na';render()});
 $('pt').addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(b){st.sel=b.dataset.e;render()}});
+$('pt').addEventListener('keydown',ev=>{const k={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[ev.key];const b=ev.target.closest('[data-e]');if(!k||!b)return;ev.preventDefault();
+  let r=+b.dataset.r,c=+b.dataset.c;const n=cols().length;
+  for(let i=0;i<18;i++){r+=k[0];c+=k[1];if(r<1||r>6||c<0||c>=n)return;const t=$('pt').querySelector(`[data-r="${r}"][data-c="${c}"]`);if(t){st.sel=t.dataset.e;render();return}}});
 const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',render);
 const themeObs=new MutationObserver(render);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
@@ -446,7 +473,7 @@ const isoRO=new ResizeObserver(iso);isoRO.observe($('iso'));
 // ---------- quick check ----------
 const POOL=[];EL.filter(e=>isMain(e)&&e.z>2&&e.per<=6).forEach(e=>{if(e.r&&e.grp!==18)POOL.push({e,q:0,r:e.r});e.cat.forEach(i=>POOL.push({e,q:i.q,r:i.r}));e.an.forEach(i=>POOL.push({e,q:i.q,r:i.r}))});
 const nm=s=>sp(s.e.sym,s.q),el=s=>s.e.z-s.q;
-let Q=null,score={ok:0,n:0},answered=false;
+let Q=null,score={ok:0,n:0},answered=false,tried=false;
 function relation(a,b){
   if(a.e===b.e)return'same';if(el(a)===el(b)&&a.q!==0&&b.q!==0)return'iso';
   if(a.e.grp===b.e.grp&&a.q===b.q)return'group';
@@ -463,7 +490,7 @@ function makeQ(){
     const mode=Math.random();
     if(mode<.35){const b=main.find(x=>x.grp===a.grp&&Math.abs(x.per-a.per)===1+(Math.random()*2|0))||main.find(x=>x.grp===a.grp&&x!==a);if(!b)continue;
       const A={e:a,q:0},B={e:b,q:0};const hi=a.ie1>b.ie1?A:B,lo2=hi===A?B:A;if(hi.e.per>lo2.e.per||Math.abs(a.ie1-b.ie1)/Math.max(a.ie1,b.ie1)<.05)continue;return{kind,rel:'group',opts:[A,B],ans:hi,other:hi===A?B:A,q:'Which needs more energy to remove one electron?'}}
-    if(mode<.65){const b=main.find(x=>x.per===a.per&&Math.abs(x.grp-a.grp)>=3&&x.grp!==18&&a.grp!==18);if(!b)continue;
+    if(mode<.65){const bs=main.filter(x=>x.per===a.per&&Math.abs(x.grp-a.grp)>=3&&x.grp!==18&&a.grp!==18);const b=bs[Math.random()*bs.length|0];if(!b)continue;
       const A={e:a,q:0},B={e:b,q:0};const hi=a.ie1>b.ie1?A:B,lo2=hi===A?B:A;if(hi.e.grp<lo2.e.grp||Math.abs(a.ie1-b.ie1)/Math.max(a.ie1,b.ie1)<.08)continue;return{kind,rel:'period',opts:Math.random()<.5?[A,B]:[B,A],ans:hi,other:hi===A?B:A,q:'Which needs more energy to remove one electron?'}}
     if(a.grp===18)continue;
     const ionQ=Math.random()<.5&&typeof a.ea==='number'&&a.ea<0&&a.grp>=15?-1:1;const A={e:a,q:0},B={e:a,q:ionQ};const hi=ionQ>0?B:A;
@@ -473,22 +500,23 @@ function explain(Q){const a=Q.ans,b=Q.other,A=nm(a),B=nm(b);
   if(Q.kind==='size'){
     if(Q.rel==='same')return`${A} is larger. Both have ${a.e.z} protons; ${A} has ${el(a)} electrons and ${B} has ${el(b)}. `+(a.q<0?'The anion added electrons to the same shell, and more electron–electron repulsion spreads the cloud out.':lostShell(b.e.z,b.q)&&a.q===0?'The cation lost its whole outer shell, and the same nucleus now pulls fewer electrons in tight.':'Fewer electrons held by the same nucleus are pulled in tighter, so the more positive ion is smaller.');
     if(Q.rel==='iso')return`${A} is larger. Both have ${el(a)} electrons, but ${A} has only ${a.e.z} protons while ${B} has ${b.e.z}. Fewer protons pull the same electrons in less tightly.`;
-    if(Q.rel==='group')return`${A} is larger. Both are in group ${a.e.grp} with the same charge, and ${A} is lower (period ${a.e.per}), so its outer electrons are in a bigger shell.`;
+    if(Q.rel==='group')return`${A} is larger. Both are ${a.q?'ions with the same charge':'neutral atoms'} in group ${a.e.grp}, and ${A} is lower (period ${a.e.per}), so its outer electrons are in a bigger shell.`;
     if(Q.rel==='period')return`${A} is larger. Both are in period ${a.e.per}; ${B} is farther right with more protons (higher Z<sub>eff</sub>) pulling on the same shell.`;
     if(Q.rel==='catan')return`${A} is larger. The anion keeps its period-${a.e.per} outer shell; the cation ${B} lost that whole shell, so it is a shell smaller.`}
-  if(Q.rel==='group')return`${A} is higher. Same group, but ${A} is higher up (period ${a.e.per}): its outer electron is closer to the nucleus and harder to remove.`;
-  if(Q.rel==='period')return`${A} is higher. Same period, and ${A} is farther right (group ${a.e.grp}): more protons in the same shell (higher Z<sub>eff</sub>) hold the electron tighter.`;
-  return a.q>0?`${A} is higher. Removing an electron from a positive ion (IE₂ = ${kj(a.e.ie2)} kJ/mol) is harder than from the neutral atom (IE₁ = ${kj(a.e.ie1)}).${a.e.grp===1?' For a group 1 metal it means breaking into the noble-gas core: a huge jump.':''}`
-    :`${A} is higher. The atom holds its electron with IE₁ = ${kj(a.e.ie1)} kJ/mol; the extra electron on ${B} is loosely held and comes off with only ${kj(-a.e.ea)} kJ/mol.`}
+  if(Q.rel==='group')return`${A} needs more energy (higher IE₁). Same group, and ${A} sits nearer the top (period ${a.e.per}): its outer electron is closer to the nucleus and harder to remove.`;
+  if(Q.rel==='period')return`${A} needs more energy (higher IE₁). Same period, and ${A} is farther right (group ${a.e.grp}): more protons in the same shell (higher Z<sub>eff</sub>) hold the electron tighter.`;
+  return a.q>0?`${A} needs more energy. Removing an electron from a positive ion (IE₂ = ${kj(a.e.ie2)} kJ/mol) is harder than from the neutral atom (IE₁ = ${kj(a.e.ie1)}).${a.e.grp===1?' For a group 1 metal it means breaking into the noble-gas core: a huge jump.':''}`
+    :`${A} needs more energy. The atom holds its electron with IE₁ = ${kj(a.e.ie1)} kJ/mol; the extra electron on ${B} is loosely held and comes off with only ${kj(-a.e.ea)} kJ/mol.`}
 const HINT={same:'Same element: count the electrons each one has. Fewer electrons (or one fewer shell) means held tighter.',iso:'Same number of electrons. Compare protons: more protons pull harder.',group:'Same group: which one has more electron shells?',period:'Same period: which has more protons pulling on the same shell?',catan:'Cation vs. anion in the same period: which one lost its outer shell?'};
-function showQ(){Q=makeQ();answered=false;$('qq').textContent=Q.q;$('qf').innerHTML='';
+function showQ(){Q=makeQ();answered=false;tried=false;$('qq').textContent=Q.q;$('qf').innerHTML='';
   $('qo').innerHTML=Q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${nm(o)}</button>`).join('');
-  $('qs').textContent=score.n?`✅ ${score.ok} of ${score.n}`:''}
+  $('qs').textContent=score.n?`✅ ${score.ok} of ${score.n} on the first try`:''}
 $('qo').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b||answered)return;const pick=Q.opts[+b.dataset.i];
   const ok=pick===Q.ans;b.classList.add(ok?'right':'wrong');
-  if(ok){answered=true;score.ok++;score.n++;$('qf').innerHTML=`<div class="fb"><b>Correct.</b> ${explain(Q)}</div>`}
-  else{if(!b.dataset.tried){score.n++;b.dataset.tried=1}$('qf').innerHTML=`<div class="fb bad"><b>Not quite.</b> ${nm(pick)} is not the ${Q.kind==='size'?'larger one':'harder one to ionize'}. ${HINT[Q.rel]} Try the other one.</div>`}
-  $('qs').textContent=`✅ ${score.ok} of ${score.n}`});
+  if(!tried){tried=true;score.n++;if(ok)score.ok++}
+  if(ok){answered=true;$('qf').innerHTML=`<div class="fb"><b>Correct.</b> ${explain(Q)}</div>`}
+  else{$('qf').innerHTML=`<div class="fb bad"><b>Not quite.</b> ${nm(pick)} is not the ${Q.kind==='size'?'larger one':'harder one to ionize'}. ${HINT[Q.rel]} Try the other one.</div>`}
+  $('qs').textContent=`✅ ${score.ok} of ${score.n} on the first try`});
 $('qh').addEventListener('click',()=>{if(!answered)$('qf').innerHTML=`<div class="fb tip"><b>Hint.</b> ${HINT[Q.rel]}</div>`});
 $('qn').addEventListener('click',showQ);
 
