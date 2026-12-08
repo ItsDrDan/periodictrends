@@ -1,0 +1,26 @@
+{
+  "title": "Periodic Trends: Atoms vs Ions",
+  "author": "Dr. Dan (ItsDrDan)",
+  "course": "CHEM 1A",
+  "description": "Interactive periodic trends reference. Six trends (size/radius, ionization energy, electron affinity, electronegativity, effective nuclear charge, metallic character), each with a Neutral atom / Cation / Anion switch that recolors the table, changes the across/down arrows and explains how the trend changes for ions. Size mode draws every radius as a ring to scale. Tap an element: atom and its common ions drawn to scale with electron configurations (ions too), Zeff and % size change. Isoelectronic series (10, 18, 36, 54 e-) drawn to scale, a one-page summary table, and a two-choice Quick Check (larger? harder to ionize?) with hints and why-right/why-wrong feedback. Main-group-only view on phones.",
+  "status": "working",
+  "display": false,
+  "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
+  "provides": [
+    {
+      "what": "Element trend table Z 1-57, 72-86: atomic radius, IE1, IE2, EA, EN, common cation/anion charges with ionic radii",
+      "where": "index.html (RAW)",
+      "use": "Ionic radii and IE2 are not in questionbank/data/elements.json; copy from here for ion-size or successive-IE questions"
+    },
+    {
+      "what": "Electron configuration engine for atoms and ions (aufbau + Cr/Cu/Mo/Ag/Pd/Pt/Au/La exceptions, ns-before-(n-1)d removal, noble-gas core, simple Zeff)",
+      "where": "index.html (neutralCfg, ionCfg, cfgText, zeff, lostShell)",
+      "use": "Any page that needs configurations of ions such as Fe3+ or Sn2+"
+    },
+    {
+      "what": "Generated 'which is larger / harder to ionize' comparison questions with rule-based explanations (same element, isoelectronic, group, period, cation vs anion)",
+      "where": "index.html (POOL, relation, makeQ, explain, HINT)",
+      "use": "Periodic trends practice in quantumchemistry or Final Boss"
+    }
+  ]
+}
