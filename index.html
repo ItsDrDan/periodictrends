@@ -59,11 +59,12 @@ label.tm input{width:20px;height:20px;accent-color:var(--teal)}
 .cell .s sup{font-size:.62em;font-weight:600}
 .cell .v{font-size:13px;line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums;position:relative;z-index:1;white-space:nowrap}
 @container (max-width:33px){.cell .v{display:none}}
-.cell.dim{opacity:.35}
+.cell.dim,.cell.ph{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.cell.dim .s,.cell.ph .s{font-weight:600}
 .cell.ml{outline:2px dashed light-dark(#7a6a3a,#e0b07a);outline-offset:-3px}
 .cell.sel{box-shadow:0 0 0 3px var(--ink)}
-.cell .ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.13);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);transition:width .6s,height .6s}
-.cell.ph{cursor:default;opacity:.25}
+.cell .ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);background:var(--rf);box-shadow:inset 0 0 0 1.5px var(--re);transition:width .6s,height .6s}
+.cell.ph{cursor:default}
 .gap{aspect-ratio:1}
 .note{border-left:5px solid var(--tc);background:color-mix(in oklab,var(--tc) 9%,var(--card));border-radius:12px;padding:12px 14px;margin-top:14px}
 .note p{margin:0}.note p+p{margin-top:6px}
@@ -105,7 +106,7 @@ td:first-child{font-weight:600}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <header>
   <div>
     <span class="badge">Periodic trends • ItsDrDan • CHEM 1A</span>
@@ -169,7 +170,7 @@ td:first-child{font-weight:600}
 </section>
 
 <p class="foot">Data: radii in pm (metallic radius for metals, covalent radius for nonmetals; ionic radii are Shannon 6-coordinate values, N³⁻ 4-coordinate, P³⁻ and As³⁻ older textbook values). Ionization energies are from the NIST Atomic Spectra Database; electron affinities and Pauling electronegativities match the CRC Handbook of Chemistry and Physics tables. Energies in kJ/mol; electron affinity is the energy change, so negative means energy is released. Electronegativity on the Pauling scale. Z<sub>eff</sub> uses the simple rule Z − core electrons (main group only). Values are rounded and can differ slightly from your textbook's table.</p>
-</div>
+</main>
 
 <script>
 {
@@ -338,13 +339,31 @@ $('trends').innerHTML=ORDER.map(k=>`<button class="chip" data-t="${k}" aria-pres
 $('tmOn').checked=st.tm;
 
 function cols(){return st.tm?[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]:[1,2,13,14,15,16,17,18]}
-const ramp=f=>f<=55?`color-mix(in oklab,var(--tc) ${Math.round(12+f/55*88)}%,var(--cell))`:`color-mix(in oklab,var(--tcd) ${Math.round((f-55)/45*100)}%,var(--tc))`;
+// Exact colours (no CSS color-mix) so every cell's text colour can be picked by measured contrast (WCAG 4.5:1).
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,unlin=v=>v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055;
+const toLab=c=>{const[r,g,b]=c.map(lin);const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),q=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return[.2104542553*l+.7936177850*m-.0040720468*q,1.9779984951*l-2.4285922050*m+.4505937099*q,.0259040371*l+.7827717662*m-.8086757660*q]};
+const fromLab=([L,A,B])=>{const l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,q=(L-.0894841775*A-1.2914855480*B)**3;return[4.0767416621*l-3.3077115913*m+.2309699292*q,-1.2684380046*l+2.6097574011*m-.3413193965*q,-.0041960863*l-.7034186147*m+1.7076147010*q].map(v=>Math.min(1,Math.max(0,unlin(v))))};
+const mix=(a,b,t)=>{const x=toLab(a),y=toLab(b);return fromLab(x.map((v,i)=>v+(y[i]-v)*t))};
+const lum=c=>{const[r,g,b]=c.map(lin);return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const css=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`;
+const WHITE=[1,1,1],INK=hex('#0b1118');
+let PAL=null;
+function setPal(tr){const d=dark();PAL={cell:hex(d?'#252b37':'#f4f5f9'),tc:hex(d?tr.cd:tr.c),tcd:hex(tr.dk)}}
+function cellColors(f){let c=f<=55?mix(PAL.cell,PAL.tc,(12+f/55*88)/100):mix(PAL.tc,PAL.tcd,(f-55)/45);
+  const light=cr(WHITE,c)>=cr(INK,c);const fg=light?WHITE:INK;
+  for(let i=0;i<20&&cr(fg,c)<4.7;i++)c=mix(c,light?[0,0,0]:WHITE,.05);
+  // ring tint moves away from the text colour, so a ring can only raise contrast
+  const ring=light?mix(c,[0,0,0],.22):mix(c,WHITE,.4);
+  return{bg:css(c),fg:css(fg),rf:css(ring),re:light?'rgba(255,255,255,.6)':'rgba(11,17,24,.35)',ratio:Math.min(cr(fg,c),cr(fg,ring))}}
+const ramp=f=>cellColors(f).bg;
 const PALE='color-mix(in oklab,var(--tc) 22%,var(--cell))';
 const SHAPE={x:{inc:'0 44%,calc(100% - 28px) 16%,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,calc(100% - 28px) 84%,0 56%',dec:'0 8%,calc(100% - 28px) 40%,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,calc(100% - 28px) 60%,0 92%',flat:'0 32%,calc(100% - 28px) 32%,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,calc(100% - 28px) 68%,0 68%'}};
 SHAPE.y={};for(const k in SHAPE.x)SHAPE.y[k]=SHAPE.x[k].split(',').map(p=>{const m=p.trim().match(/^(calc\([^)]*\)|\S+) (calc\([^)]*\)|\S+)$/);return m[2]+' '+m[1]}).join(',');
 function wedge(el,kind,ax){el.style.clipPath=`polygon(${SHAPE[ax][kind]})`;el.style.setProperty('--a',kind==='inc'?PALE:kind==='dec'?'var(--tcd)':'var(--tc)');el.style.setProperty('--b',kind==='inc'?'var(--tcd)':kind==='dec'?PALE:'var(--tc)')}
 function render(){
-  const tr=T[st.t],c=dark()?tr.cd:tr.c;document.documentElement.style.setProperty('--tc',c);document.documentElement.style.setProperty('--tcd',tr.dk);
+  const tr=T[st.t],c=dark()?tr.cd:tr.c;setPal(tr);document.documentElement.style.setProperty('--tc',c);document.documentElement.style.setProperty('--tcd',tr.dk);
   document.querySelectorAll('#trends .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.t));
   document.querySelectorAll('#states button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.s));
   const C=cols(),pt=$('pt');pt.style.gridTemplateColumns=`repeat(${C.length},minmax(0,1fr))`;
@@ -358,7 +377,7 @@ function render(){
     if(!e){h+='<div class="gap"></div>';continue}
     const d=tr.get(e,st.s);
     let bg='',v='',ring='',q=0,cls='cell';
-    if(d){q=d.q;v=d.t;const f=hi===lo?55:(d.v-lo)/(hi-lo)*100;bg=`background:${ramp(f)};`;if(f>80)bg+='color:#fff;';else if(f>35)bg+='color:#14202b;'}else cls+=' dim';
+    if(d){q=d.q;v=d.t;const f=hi===lo?55:(d.v-lo)/(hi-lo)*100;const cc=cellColors(f);bg=`background:${cc.bg};color:${cc.fg};--rf:${cc.rf};--re:${cc.re};`}else cls+=' dim';
     if(st.t==='size'&&d){const pc=Math.round(d.v/270*92);ring=`<span class="ring" style="width:${pc}%;height:${pc}%"></span>`}
     if(st.t==='metal'&&st.s==='neutral'&&METALLOID.has(e.sym))cls+=' ml';
     if(e.sym===st.sel)cls+=' sel';
