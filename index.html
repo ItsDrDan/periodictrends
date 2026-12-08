@@ -6,6 +6,7 @@
 <title>Periodic Trends: Atoms vs Ions</title>
 <meta name="claude:search" content="An interactive periodic table for general chemistry that colors every element by a periodic trend: atomic radius, ionization energy, electron affinity, electronegativity, effective nuclear charge and metallic character. A switch shows how each trend changes for neutral atoms, cations and anions, with atom-versus-ion size drawings, isoelectronic series, a summary table and quick practice questions.">
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
+<script src="https://itsdrdan.github.io/questionbank/qb.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -31,9 +32,18 @@ h1 .a{color:var(--coral)}h1 .b{background:linear-gradient(90deg,#2f80d0,var(--te
 h2{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
 .main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1100px){.main{grid-template-columns:minmax(0,1fr) 300px}}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{border-color:var(--tc);background:color-mix(in oklab,var(--tc) 18%,var(--card))}
+.ctl{display:grid;gap:14px;margin-bottom:14px}
+.lab{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 7px}
+.lab b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--card);font-size:12px;letter-spacing:0}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.chip{display:flex;align-items:center;gap:8px;text-align:left;font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip .ic{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--cell);font-size:16px}
+.chip[aria-pressed=true]{border-color:var(--tc);background:color-mix(in oklab,var(--tc) 18%,var(--card));box-shadow:inset 0 0 0 1px var(--tc)}
+.chip[aria-pressed=true] .ic{background:var(--card)}
+.ctl-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between}
+.practice{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:700 16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:14px;background:#ffd966;color:#1d2433;text-decoration:none;box-shadow:0 3px 0 #d9a91a}
+.practice:hover{background:#ffe38a}.practice:focus-visible,.back:focus-visible,.fbl:focus-visible{outline:3px solid #2f80d0;outline-offset:2px}
+html{scroll-behavior:smooth}#practice{scroll-margin-top:12px}#practice:focus{outline:none}
 .chip:focus-visible,.cell:focus-visible,.seg button:focus-visible,.btn:focus-visible{outline:3px solid #2f80d0;outline-offset:2px}
 .row2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0 10px}
 .seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
@@ -98,6 +108,19 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);verti
 th{font-size:14px;color:var(--mute);font-weight:600}
 td:first-child{font-weight:600}
 .quiz .q{font-size:19px;font-weight:600;margin:8px 0 12px}
+.qsrc{margin:6px 0 4px}
+.qmeta{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 0;letter-spacing:.03em}
+.mc{display:grid;gap:8px;max-width:680px}
+.mc button{display:flex;gap:12px;align-items:flex-start;text-align:left;font:500 16px/1.4 Inter,system-ui,sans-serif;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--cell);color:var(--ink);cursor:pointer}
+.mc button>b{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card);font-size:14px}
+.mc button.right{border-color:var(--ok);background:color-mix(in oklab,var(--ok) 18%,var(--card))}
+.mc button.wrong{border-color:var(--no);background:color-mix(in oklab,var(--no) 15%,var(--card))}
+.mc button:focus-visible{outline:3px solid #2f80d0;outline-offset:2px}
+.fig{background:#fff;color:#1d2433;border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 12px;max-width:460px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto}
+.fig table{width:auto;font-size:15px;color:#1d2433}.fig th,.fig td{border-bottom:1px solid #d7dce6;padding:6px 14px}.fig th{color:#1d2433;font-weight:700}
+.qlinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:15px}
+.qlinks a{color:light-dark(#1f5fa8,#8cc0ff);font-weight:600}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px}
 .opt{font:800 24px Inter,system-ui,sans-serif;min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--cell);color:var(--ink);cursor:pointer}
 .opt sup{font-size:.6em}
@@ -105,13 +128,13 @@ td:first-child{font-weight:600}
 .opt.wrong{border-color:var(--no);background:color-mix(in oklab,var(--no) 15%,var(--card))}
 .qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .btn{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:0;cursor:pointer;color:#1d2433}
-.btn.hint{background:#ffd966}.btn.next{background:#7fb0ff}
+.btn.hint{background:#ffd966}.btn.next{background:#7fb0ff}.btn:disabled{opacity:.5;cursor:default}
 .score{color:var(--mute);font-size:15px;margin-left:auto}
 .fb{border-left:5px solid var(--ok);background:color-mix(in oklab,var(--ok) 9%,var(--card));border-radius:12px;padding:10px 14px;margin-top:12px}
 .fb.bad{border-color:var(--no);background:color-mix(in oklab,var(--no) 9%,var(--card))}
 .fb.tip{border-color:#e6a817;background:color-mix(in oklab,#e6a817 10%,var(--card))}
 .foot{color:var(--mute);font-size:13px;margin-top:22px}
-@media(max-width:600px){.ax-y span{display:none}.ax-x .dn{display:inline}.wedge.v{width:16px}.ptw{gap:4px}.pt{gap:2px}.logo{display:none}.chip{padding:8px 11px;font-size:14px}.seg{width:100%}.seg button{flex:1;padding:8px 6px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td:first-child{display:block;font-size:15px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.stack td:first-child::before{content:none}}
+@media(max-width:600px){.ax-y span{display:none}.ax-x .dn{display:inline}.wedge.v{width:16px}.ptw{gap:4px}.pt{gap:2px}.logo{display:none}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:8px 8px;font-size:14px;gap:6px}.chip .ic{width:24px;height:24px;font-size:14px}.ctl-row{align-items:stretch}.practice{width:100%;justify-content:center}.seg{width:100%}.seg button{flex:1;padding:8px 6px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td:first-child{display:block;font-size:15px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.stack td:first-child::before{content:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -122,6 +145,7 @@ td:first-child{font-weight:600}
     <span class="badge">Periodic trends • ItsDrDan • CHEM 1A</span>
     <h1><span class="a">Periodic Trends:</span> <span class="b">Atoms vs. Ions</span></h1>
     <p class="sub">Pick a trend, then switch between neutral atoms, cations and anions to see what changes and why. Tap any element for its atom-versus-ion picture.</p>
+    <a class="practice" href="#practice" id="toPractice">🎯 Practice the concepts <span aria-hidden="true">↓</span></a>
   </div>
   <svg class="logo" viewBox="0 0 150 96" aria-hidden="true">
     <circle cx="28" cy="58" r="24" fill="none" stroke="#7fb0ff" stroke-width="2" stroke-dasharray="4 4"/><circle cx="28" cy="58" r="15" fill="#e0675a" opacity=".9"/>
@@ -134,12 +158,13 @@ td:first-child{font-weight:600}
 
 <div class="main">
   <div class="card">
-    <div class="chips" id="trends" role="group" aria-label="Trend"></div>
-    <div class="row2">
-      <div class="seg" id="states" role="group" aria-label="Atom or ion">
-        <button data-s="neutral" aria-pressed="true">Neutral atom</button><button data-s="cation" aria-pressed="false">Cation (+)</button><button data-s="anion" aria-pressed="false">Anion (−)</button>
+    <div class="ctl" id="top">
+      <div><p class="lab" id="labT"><b>1</b>Pick a trend</p><div class="chips" id="trends" role="group" aria-labelledby="labT"></div></div>
+      <div class="ctl-row">
+        <div><p class="lab" id="labS"><b>2</b>Atom or ion?</p>
+          <div class="seg" id="states" role="group" aria-labelledby="labS"><button data-s="neutral" aria-pressed="true">Neutral atom</button><button data-s="cation" aria-pressed="false">Cation (+)</button><button data-s="anion" aria-pressed="false">Anion (−)</button></div></div>
+        <label class="tm"><input type="checkbox" id="tmOn"> Show transition metals</label>
       </div>
-      <label class="tm"><input type="checkbox" id="tmOn"> Show transition metals</label>
     </div>
     <p class="key">Read the arrows: the thick, dark end points to larger values (for electron affinity, more energy released).</p>
     <div class="ptw" id="ptw"><div></div><div class="ax ax-x"><span id="lx"></span><div class="wedge" id="wx"></div></div><div class="ax ax-y"><span id="ly"></span><div class="wedge v" id="wy"></div></div><div class="pt" id="pt"></div></div>
@@ -171,13 +196,25 @@ td:first-child{font-weight:600}
   </table></div>
 </section>
 
-<section class="card quiz">
-  <h2>Quick check</h2>
-  <p class="sub">Two choices, one rule. Use the table above if you need it.</p>
-  <div class="q" id="qq"></div>
-  <div class="opts" id="qo"></div>
-  <div id="qf" aria-live="polite"></div>
-  <div class="qbar"><button class="btn hint" id="qh">💡 Hint</button><button class="btn next" id="qn">New question</button><span class="score" id="qs"></span></div>
+<section class="card quiz" id="practice" tabindex="-1" aria-labelledby="pH">
+  <h2 id="pH">🎯 Practice the concepts</h2>
+  <div class="seg qsrc" id="qsrc" role="group" aria-label="Question set"><button data-q="rules" aria-pressed="true">⚡ Quick rules</button><button data-q="exam" aria-pressed="false">📝 Final exam</button><button data-q="acs" aria-pressed="false">🎓 ACS style</button></div>
+  <p class="sub" id="qsub"></p>
+  <div id="qRules">
+    <div class="q" id="qq"></div>
+    <div class="opts" id="qo"></div>
+    <div id="qf" aria-live="polite"></div>
+    <div class="qbar"><button class="btn hint" id="qh">💡 Hint</button><button class="btn next" id="qn">New question</button><span class="score" id="qs"></span></div>
+  </div>
+  <div id="qBank" hidden>
+    <p class="qmeta" id="bm"></p>
+    <div class="q" id="bq"></div>
+    <div id="bfig"></div>
+    <div class="mc" id="bo"></div>
+    <div id="bf" aria-live="polite"></div>
+    <div class="qbar"><button class="btn hint" id="bh">💡 Hint</button><button class="btn next" id="bn">Next question</button><span class="score" id="bs"></span></div>
+  </div>
+  <p class="qlinks"><a class="back" href="#top" id="toTop">↑ Back to the table</a><a class="fbl" href="https://itsdrdan.github.io/finalexam/?course=1A&amp;mode=topic&amp;topic=periodic" target="_blank" rel="noopener">More practice in Final Boss: periodic trends ↗</a></p>
 </section>
 
 <p class="foot">Data: radii in pm. Metals: metallic radii. Nonmetals: covalent radii as in OpenStax Chemistry 2e (the CRC's newer covalent set is up to 10 pm smaller for O and F). Ionic radii: Shannon effective radii, 6-coordinate (the CRC table), high-spin for Mn²⁺, Fe²⁺, Fe³⁺, Co²⁺ and Cr²⁺; N³⁻ 4-coordinate; As³⁻ is an older textbook value. Ionization energies (IE₁ to IE₄) are from the NIST Atomic Spectra Database; electron affinities and Pauling electronegativities match the CRC Handbook of Chemistry and Physics tables. Energies in kJ/mol; electron affinity is the energy change, so negative means energy is released. Electronegativity on the Pauling scale. Z<sub>eff</sub> uses the simple rule Z − core electrons (main group only). Values are rounded and can differ slightly from your textbook's table.</p>
@@ -350,7 +387,8 @@ const st={t:'size',s:'neutral',sel:'Na',tm:(document.documentElement.clientWidth
 const dark=()=>{const a=document.documentElement.dataset.theme;return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 
 const $=id=>document.getElementById(id);
-$('trends').innerHTML=ORDER.map(k=>`<button class="chip" data-t="${k}" aria-pressed="false">${T[k].label}</button>`).join('');
+const ICON={size:'⭕',ie:'⚡',ea:'🧲',en:'🤝',zeff:'🎯',metal:'✨'};
+$('trends').innerHTML=ORDER.map(k=>`<button class="chip" data-t="${k}" aria-pressed="false"><span class="ic" aria-hidden="true">${ICON[k]}</span>${T[k].label}</button>`).join('');
 $('tmOn').checked=st.tm;
 
 function cols(){return st.tm?[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]:[1,2,13,14,15,16,17,18]}
@@ -519,6 +557,83 @@ $('qo').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b||a
   $('qs').textContent=`✅ ${score.ok} of ${score.n} on the first try`});
 $('qh').addEventListener('click',()=>{if(!answered)$('qf').innerHTML=`<div class="fb tip"><b>Hint.</b> ${HINT[Q.rel]}</div>`});
 $('qn').addEventListener('click',showQ);
+
+// ---------- practice sets: Final exam bank (shared questionbank, live) + ACS-style originals ----------
+// ACS-style: written for this page, modeled on the topics the ACS General Chemistry exam tests. Not copied from any ACS material.
+const ACS=[
+{p:'Which statement about the atoms of the group 2 metals, from Be down to Ba, is correct?',c:['The radius increases, because each step down adds an occupied electron shell.','The radius decreases, because the nuclear charge increases down the group.','A calcium atom is smaller than a Ca<sup>2+</sup> ion.','The radius stays the same, because every atom has the same ns<sup>2</sup> valence configuration.'],h:'Down a group the number of protons goes up, but so does n of the outer shell. Which wins?',x:'Down a group each atom adds a whole new shell (2s for Be … 6s for Ba). The extra protons are shielded by the extra core electrons, so the larger shell wins and the radius grows.',w:['','The nuclear charge does rise, but the new core electrons shield it; the bigger shell wins, so atoms get larger.','Removing both 4s electrons empties the outer shell, so Ca<sup>2+</sup> (100 pm) is much smaller than Ca (197 pm).','Same configuration type, but n grows (2s, 3s, 4s …), so the outer electrons are farther out.']},
+{p:'Which atom has the largest atomic radius?',c:['Te','O','S','Se'],h:'These are all in group 16. Which one has the most electron shells?',x:'O, S, Se and Te are all group 16. Radius increases down a group, and Te (period 5) is lowest, so <b>Te</b> is largest.',w:['','O is at the top of group 16, so it is the smallest of the four.','S (period 3) is above Se and Te, so it is smaller than both.','Se (period 4) is above Te (period 5), so Te is larger.']},
+{p:'Which atom has the smallest atomic radius?',c:['O','N','P','S'],h:'Two of these are in period 2 and two are in period 3. Pick the period first, then move right.',x:'N and O (period 2) are smaller than P and S (period 3). Across period 2, O is to the right of N, so it has more protons pulling on the same shell: <b>O</b> (73 pm) is smallest.',w:['','N is in period 2 but to the left of O, so it has one fewer proton pulling on the same shell.','P is in period 3, a whole shell bigger than N or O.','S is in period 3, a whole shell bigger than O.']},
+{p:'The ionic radii of K<sup>+</sup>, Ca<sup>2+</sup> and Sc<sup>3+</sup> are 138, 100 and 75 pm. What best explains why they get smaller?',c:['All three have 18 electrons, but the number of protons rises from 19 to 21, so the same electrons are pulled in tighter.','All three elements are in period 4.','The atomic radius decreases from K to Sc.','The ion with the higher charge has more electrons.'],h:'Count the electrons in each ion. What is the same, and what changes?',x:'K<sup>+</sup>, Ca<sup>2+</sup> and Sc<sup>3+</sup> are <b>isoelectronic</b> (18 electrons, like Ar). Only the proton count changes: 19, 20, 21. More protons pull the same electron cloud in tighter.',w:['','Being in the same period does not explain the ions: they have all lost their 4s shell and look like Ar.','True for the atoms, but the ions have lost their outer shell, so the atoms\' radii do not explain the ions\' radii.','Backwards: a higher positive charge means more electrons were removed, and all three end with 18.']},
+{p:'Cl<sup>−</sup>, K<sup>+</sup> and Ca<sup>2+</sup> all have 18 electrons. Which order is from largest to smallest?',c:['Cl<sup>−</sup> &gt; K<sup>+</sup> &gt; Ca<sup>2+</sup>','Ca<sup>2+</sup> &gt; K<sup>+</sup> &gt; Cl<sup>−</sup>','K<sup>+</sup> &gt; Ca<sup>2+</sup> &gt; Cl<sup>−</sup>','Cl<sup>−</sup> &gt; Ca<sup>2+</sup> &gt; K<sup>+</sup>'],h:'Same electrons. Fewest protons means the loosest hold and the biggest ion.',x:'Protons: Cl 17, K 19, Ca 20. With the same 18 electrons, fewer protons means a larger ion: <b>Cl<sup>−</sup> (181 pm) &gt; K<sup>+</sup> (138) &gt; Ca<sup>2+</sup> (100)</b>.',w:['','This is smallest to largest.','Cl<sup>−</sup> has the fewest protons (17), so it is the largest, not the smallest.','Ca<sup>2+</sup> has more protons (20) than K<sup>+</sup> (19), so it is smaller than K<sup>+</sup>.']},
+{p:'Which ion is the smallest?',c:['Be<sup>2+</sup>','Li<sup>+</sup>','Na<sup>+</sup>','O<sup>2−</sup>'],h:'Be<sup>2+</sup> and Li<sup>+</sup> have 2 electrons each; Na<sup>+</sup> and O<sup>2−</sup> have 10.',x:'Be<sup>2+</sup> and Li<sup>+</sup> keep only the 1s shell. Of those two, Be<sup>2+</sup> has more protons (4 vs. 3), so <b>Be<sup>2+</sup></b> (45 pm) is smallest.',w:['','Li<sup>+</sup> has the same 2 electrons as Be<sup>2+</sup> but one fewer proton, so it is larger (76 pm).','Na<sup>+</sup> still has a full n = 2 shell (10 electrons), so it is larger (102 pm).','O<sup>2−</sup> is an anion with 10 electrons and only 8 protons: one of the largest ions (140 pm).']},
+{p:'What happens when a sulfur atom becomes a sulfide ion, S<sup>2−</sup>?',c:['The ion is larger than the atom, because the two added electrons repel the others in the same shell.','The sulfur nucleus becomes negatively charged.','The atomic number increases by two.','The ion is smaller than the atom, because it now has a full octet.'],h:'Gaining electrons changes the electron cloud, not the nucleus.',x:'S gains two electrons into its 3p subshell. Protons stay at 16, so electron–electron repulsion spreads the cloud out: S<sup>2−</sup> (184 pm) is <b>larger</b> than S (103 pm).',w:['','The nucleus never changes when an ion forms; only electrons are gained or lost.','The atomic number is the number of protons, and that stays 16.','A full octet does not shrink an anion; the added electrons make it larger.']},
+{p:'Which ion has the largest radius?',c:['Cl<sup>−</sup>','F<sup>−</sup>','Na<sup>+</sup>','Fe<sup>3+</sup>'],h:'Anions are larger than cations. Between the two anions, which has more shells?',x:'Anions are large and cations are small. F<sup>−</sup> and Cl<sup>−</sup> are both group 17 anions, and Cl<sup>−</sup> has one more shell, so <b>Cl<sup>−</sup></b> (181 pm) is largest.',w:['','F<sup>−</sup> (133 pm) is an anion too, but its outer electrons are in n = 2, one shell smaller than Cl<sup>−</sup>.','Na<sup>+</sup> has lost its outer shell, so it is small (102 pm).','Fe<sup>3+</sup> has lost three electrons, so it is very small (65 pm).']},
+{p:'Which element has the lowest electronegativity?',c:['Rb','F','Ca','S'],h:'Electronegativity is lowest at the bottom left of the table.',x:'Electronegativity rises toward the top right (F) and falls toward the bottom left. <b>Rb</b> (group 1, period 5) has EN 0.82.',w:['','F is the most electronegative element of all (3.98).','Ca (1.00) is to the right of group 1 and higher up than Rb, so it pulls harder.','S is a nonmetal (2.58), far more electronegative than any group 1 or 2 metal.']},
+{p:'Which element is more electronegative than phosphorus but less electronegative than chlorine?',c:['S','Si','O','F'],h:'P, S and Cl are neighbors in period 3. EN increases left to right.',x:'Across period 3: P (2.19) &lt; <b>S</b> (2.58) &lt; Cl (3.16). S sits between them.',w:['','Si (1.90) is to the left of P, so it is less electronegative than P.','O (3.44) is above S and more electronegative than Cl.','F (3.98) is the most electronegative element, far above Cl.']},
+{p:'Which equation represents the first ionization energy of magnesium?',c:['Mg(g) → Mg<sup>+</sup>(g) + e<sup>−</sup>','Mg(s) → Mg<sup>+</sup>(g) + e<sup>−</sup>','Mg<sup>+</sup>(g) → Mg<sup>2+</sup>(g) + e<sup>−</sup>','Mg(g) + e<sup>−</sup> → Mg<sup>−</sup>(g)'],h:'Ionization energy removes one electron from an isolated gaseous atom.',x:'IE<sub>1</sub> is the energy to remove the first electron from a gaseous atom: <b>Mg(g) → Mg<sup>+</sup>(g) + e<sup>−</sup></b>.',w:['','The atom must be in the gas phase; starting from the solid adds the energy to vaporize it.','This removes a second electron from Mg<sup>+</sup>: that is IE<sub>2</sub>.','This adds an electron: that is electron affinity, not ionization energy.']},
+{p:'Which pair of elements is listed in order of decreasing first ionization energy (larger value first)?',c:['P, S','Na, Mg','Al, Si','S, Cl'],h:'Across a period IE<sub>1</sub> usually rises. Look for the exception where a paired p electron comes off.',x:'IE<sub>1</sub> usually increases across period 3, but S (1000 kJ/mol) is lower than P (1012): S loses an electron from a doubly occupied 3p orbital, where repulsion makes it easier to remove. So <b>P, S</b> is in decreasing order.',w:['','Na (496) is lower than Mg (738), so this pair is increasing.','Al (578) is lower than Si (786), so this pair is increasing.','S (1000) is lower than Cl (1251), so this pair is increasing.']},
+{p:'Arrange Cl<sup>−</sup>, Ar and K<sup>+</sup> in order of increasing energy needed to remove one electron.',c:['Cl<sup>−</sup> &lt; Ar &lt; K<sup>+</sup>','K<sup>+</sup> &lt; Ar &lt; Cl<sup>−</sup>','Ar &lt; Cl<sup>−</sup> &lt; K<sup>+</sup>','Cl<sup>−</sup> &lt; K<sup>+</sup> &lt; Ar'],h:'All three have 18 electrons. More protons hold the same electrons tighter.',x:'Protons: Cl 17, Ar 18, K 19, all with 18 electrons. Removing an electron gets harder as the proton count rises: <b>Cl<sup>−</sup> (349 kJ/mol) &lt; Ar (1521) &lt; K<sup>+</sup> (3052)</b>.',w:['','This is the reverse: K<sup>+</sup> has the most protons, so it holds its electrons tightest.','The anion Cl<sup>−</sup> has fewer protons than Ar, so its extra electron comes off more easily.','K<sup>+</sup> has more protons than Ar, so it is harder, not easier, to ionize.']},
+{p:'The first four ionization energies of element X are 578, 1817, 2745 and 11,577 kJ/mol. What is the most likely formula of its stable ion?',c:['X<sup>3+</sup>','X<sup>+</sup>','X<sup>2+</sup>','X<sup>−</sup>'],h:'Find the huge jump. Every electron before the jump is a valence electron.',x:'The big jump is between IE<sub>3</sub> and IE<sub>4</sub>: three valence electrons come off, then a core electron. X loses 3 electrons to form <b>X<sup>3+</sup></b> (these are aluminum\'s values).',w:['','A 1+ ion would show the huge jump right after IE<sub>1</sub>.','A 2+ ion would show the huge jump after IE<sub>2</sub>; here IE<sub>3</sub> is still small.','Successive ionization energies tell you how many electrons a metal loses, so X forms a cation.']},
+{p:'Using Z<sub>eff</sub> ≈ Z − (number of core electrons), what effective nuclear charge does a 2p electron in fluorine feel?',c:['+7','+9','+2','+5'],h:'F has 9 protons. How many electrons are in the core (inner shell)?',x:'F is 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>5</sup>. The 1s<sup>2</sup> core shields 2 protons: Z<sub>eff</sub> ≈ 9 − 2 = <b>+7</b>.',w:['','+9 is the full nuclear charge; the two 1s core electrons shield part of it.','+2 is the number of core electrons, not the charge left over.','+5 is the number of 2p electrons; electrons in the same shell barely shield each other in this simple model.']},
+{p:'Which change makes the particle LARGER?',c:['Cl → Cl<sup>−</sup>','Na → Na<sup>+</sup>','Fe<sup>2+</sup> → Fe<sup>3+</sup>','Mg → Mg<sup>2+</sup>'],h:'Gaining electrons swells the cloud; losing them shrinks it.',x:'Only <b>Cl → Cl<sup>−</sup></b> adds an electron (99 → 181 pm). The other three remove electrons, and the same nucleus pulls the remaining electrons in tighter.',w:['','Na<sup>+</sup> lost its whole 3s shell, so it is much smaller (186 → 102 pm).','Fe<sup>3+</sup> has one fewer electron than Fe<sup>2+</sup>, so it is smaller (78 → 65 pm).','Mg<sup>2+</sup> lost its 3s shell, so it is much smaller (160 → 72 pm).']}
+];
+
+const safe=s=>String(s??'').replace(/<(?!\/?(?:b|i|sub|sup)>|br\s*\/?>)/gi,'&lt;');
+const FI='#1d2433';
+const svgT=(x,y,t,a)=>`<text x="${x}" y="${y}" ${a} fill="${FI}" font-family="Inter,system-ui,sans-serif">${safe(t)}</text>`;
+function fTable(f){return`<table>${f.head?`<tr>${f.head.map(h=>`<th>${safe(h)}</th>`).join('')}</tr>`:''}${f.rows.map(r=>`<tr>${r.map(c=>`<td>${safe(c)}</td>`).join('')}</tr>`).join('')}</table>`}
+function fPtGrid(f){const C=22,per=f.periods||6,W=18*C+16,H=per*C+16;let o='';const has=(p,g)=>p===1?(g===1||g===18):p<=3?(g<=2||g>=13):true;
+  for(let p=1;p<=per;p++)for(let g=1;g<=18;g++)if(has(p,g))o+=`<rect x="${8+(g-1)*C}" y="${8+(p-1)*C}" width="${C}" height="${C}" fill="${p>=4&&g>=3&&g<=12?'#eef1f5':'#fff'}" stroke="${FI}" stroke-width="1"/>`;
+  Object.entries(f.cells||{}).forEach(([t,[p,g]])=>{o+=`<rect x="${8+(g-1)*C}" y="${8+(p-1)*C}" width="${C}" height="${C}" fill="#fff3e0" stroke="#c46a0c" stroke-width="1.8"/>`+svgT(8+(g-1)*C+C/2,8+(p-1)*C+C/2+5,t,'font-size="13" font-weight="800" text-anchor="middle"')});
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Outline of the periodic table with cells ${Object.entries(f.cells||{}).map(([t,[p,g]])=>`${t} at period ${p}, group ${g}`).join('; ')}">${o}</svg>`}
+function fPlot(f){const W=420,H=270,L=58,R=16,T=14,B=46,pw=W-L-R,ph=H-T-B,X=f.x,Y=f.y;const sx=v=>L+(v-X.min)/(X.max-X.min)*pw,sy=v=>T+ph-(v-Y.min)/(Y.max-Y.min)*ph;let o=`<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="#fff" stroke="${FI}" stroke-width="1.6"/>`;
+  (X.ticks||[]).forEach(v=>{const x=sx(v);o+=`<line x1="${x}" y1="${T+ph}" x2="${x}" y2="${T+ph+5}" stroke="${FI}"/>`+svgT(x,T+ph+19,v,'font-size="12" text-anchor="middle"');if(f.grid)o+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="#c9d6e0" stroke-dasharray="3 3"/>`});
+  (Y.ticks||[]).forEach(v=>{const y=sy(v);o+=`<line x1="${L-5}" y1="${y}" x2="${L}" y2="${y}" stroke="${FI}"/>`+svgT(L-8,y+4,v,'font-size="12" text-anchor="end"');if(f.grid)o+=`<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="#c9d6e0" stroke-dasharray="3 3"/>`});
+  o+=svgT(L+pw/2,H-8,X.label||'','font-size="13" font-weight="700" text-anchor="middle"')+svgT(16,T+ph/2,Y.label||'',`font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 16 ${T+ph/2})"`);
+  (f.series||[]).forEach(s=>{const col=s.color||FI,P=s.pts.map(p=>[sx(p[0]),sy(p[1])]);
+    if(s.bars){const bw=s.barW*pw/(X.max-X.min);P.forEach((p,i)=>{o+=`<rect x="${(p[0]-bw/2).toFixed(1)}" y="${p[1].toFixed(1)}" width="${bw.toFixed(1)}" height="${(T+ph-p[1]).toFixed(1)}" fill="${col}" stroke="${FI}"/>`;if(s.barLabels)o+=svgT(p[0],p[1]-5,s.barLabels[i]||'','font-size="12" font-weight="700" text-anchor="middle"')});return}
+    if(s.dots)P.forEach(p=>{o+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="${col}"/>`});
+    o+=`<polyline points="${P.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`});
+  (f.points||[]).forEach(p=>{const x=sx(p[0]),y=sy(p[1]);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.4" fill="#fff" stroke="${FI}" stroke-width="2"/>`+svgT(x+(p[3]??8),y+(p[4]??-8),p[2],'font-size="13" font-weight="800"')});
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph of ${safe(Y.label)} against ${safe(X.label)}">${o}</svg>`}
+const FIG={table:fTable,ptgrid:fPtGrid,plot:fPlot};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SETS={rules:{sub:'Two choices, one rule, made fresh each time from the data on this page. Use the table above if you need it.'},
+  exam:{sub:'Periodic-trends questions from Dr. Dan\'s CHEM 1A final exam bank (the same bank Final Boss uses).',items:null,deck:[],i:0,ok:0,n:0},
+  acs:{sub:'Original questions in the style of the ACS General Chemistry exam, written for this page.',items:ACS.map(q=>({p:q.p,ch:q.c,a:0,h:q.h,x:q.x,w:q.w,f:[]})),deck:[],i:0,ok:0,n:0}};
+let src='rules',BQ=null,bDone=false,bTried=false;
+function fromBank(q){const a=q.choices.indexOf(q.answer);if(a<0)return null;const h=q.html||q;return{p:h.prompt,ch:h.choices||q.choices,a,h:h.hint||'',x:h.explain||'',w:h.why||[],f:(q.data&&q.data.f)||[]}}
+function loadExam(){const S=SETS.exam;if(S.items)return Promise.resolve(S.items);
+  if(!window.QB)return Promise.resolve(null);
+  return QB.get({banks:['final-exam-1a'],skills:['finalexam.1a.periodic']}).then(l=>{S.items=(l||[]).map(fromBank).filter(q=>q&&q.f.every(f=>FIG[f.type]));return S.items.length?S.items:(S.items=null)}).catch(()=>null)}
+function setSrc(k){src=k;document.querySelectorAll('#qsrc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===k));$('qsub').textContent=SETS[k].sub;
+  $('qRules').hidden=k!=='rules';$('qBank').hidden=k==='rules';if(k==='rules')return;
+  const S=SETS[k];if(S.deck.length){drawB();return}
+  if(k==='exam'){$('bm').textContent='';$('bq').textContent='Loading the final exam questions…';$('bo').innerHTML='';$('bfig').innerHTML='';$('bf').innerHTML='';$('bh').disabled=$('bn').disabled=true;
+    const tryLoad=(n)=>loadExam().then(items=>{if(src!=='exam')return;if(items){S.deck=shuffle(items);S.i=0;$('bh').disabled=$('bn').disabled=false;drawB()}
+      else if(n<10&&!window.QB)setTimeout(()=>tryLoad(n+1),300);
+      else{$('bq').innerHTML='The final exam questions could not load (are you offline?). Try the <a href="https://itsdrdan.github.io/finalexam/?course=1A&amp;mode=topic&amp;topic=periodic" target="_blank" rel="noopener">Final Boss periodic trends set</a> instead.'}});
+    tryLoad(0);return}
+  S.deck=shuffle(S.items);S.i=0;drawB()}
+function drawB(){const S=SETS[src];if(S.i>=S.deck.length){S.deck=shuffle(S.items);S.i=0}
+  const q=S.deck[S.i];const order=shuffle(q.ch.map((_,i)=>i));BQ={q,order};bDone=false;bTried=false;
+  $('bm').textContent=`Question ${S.i+1} of ${S.deck.length}`;$('bq').innerHTML=safe(q.p);
+  $('bfig').innerHTML=q.f.map(f=>`<div class="fig">${FIG[f.type](f)}</div>`).join('');
+  $('bo').innerHTML=order.map((i,k)=>`<button data-i="${i}"><b aria-hidden="true">${'ABCD'[k]}</b><span>${safe(q.ch[i])}</span></button>`).join('');
+  $('bf').innerHTML='';bScore()}
+function bScore(){const S=SETS[src];$('bs').textContent=S.n?`✅ ${S.ok} of ${S.n} on the first try`:''}
+$('bo').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||bDone||!BQ)return;const i=+b.dataset.i,q=BQ.q,S=SETS[src],ok=i===q.a;
+  b.classList.add(ok?'right':'wrong');if(!bTried){bTried=true;S.n++;if(ok)S.ok++}
+  if(ok){bDone=true;$('bf').innerHTML=`<div class="fb"><b>Correct.</b> ${safe(q.x)}</div>`}
+  else $('bf').innerHTML=`<div class="fb bad"><b>Not quite.</b> ${safe(q.w[i]||'')} Try again.</div>`;bScore()});
+$('bh').addEventListener('click',()=>{if(BQ&&!bDone)$('bf').innerHTML=`<div class="fb tip"><b>Hint.</b> ${safe(BQ.q.h)}</div>`});
+$('bn').addEventListener('click',()=>{SETS[src].i++;drawB();if(window.ddView)ddView.toQuestion($('bm'))});
+$('qsrc').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setSrc(b.dataset.q)});
+function goTo(el,focusEl){if(window.ddView)ddView.reveal(el,{block:'start'});else el.scrollIntoView({block:'start'});(focusEl||el).focus({preventScroll:true})}
+$('toPractice').addEventListener('click',ev=>{ev.preventDefault();goTo($('practice'))});
+$('toTop').addEventListener('click',ev=>{ev.preventDefault();goTo($('top'),document.querySelector('#trends .chip[aria-pressed=true]'))});
+setSrc('rules');
 
 render();showQ();
 }
