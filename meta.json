@@ -21,11 +21,6 @@
       "what": "Generated 'which is larger / harder to ionize' comparison questions with rule-based explanations (same element, isoelectronic, group, period, cation vs anion)",
       "where": "index.html (POOL, relation, makeQ, explain, HINT)",
       "use": "Periodic trends practice in quantumchemistry or Final Boss"
-    },
-    {
-      "what": "16 original ACS-style periodic-trends MC questions (atoms vs. ions: radii, isoelectronic series, IE/EA equations, successive IE, Zeff, EN), each with hint, explanation and per-choice why-wrong",
-      "where": "periodictrends/index.html (const ACS)",
-      "use": "Copy into the questionbank or Final Boss 1A periodic bank; shape {p, c[4], answer index 0, h, x, w[4]}"
     }
   ]
 }
