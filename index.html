@@ -177,7 +177,7 @@ td:first-child{font-weight:600}
 <section class="card">
   <h2>Same electrons, more protons, smaller ion</h2>
   <p class="sub">An isoelectronic series has the same number of electrons. The species with more protons pulls that same electron cloud in tighter. Drawn to scale.</p>
-  <div class="row2"><div class="seg" id="isoSeg"></div></div>
+  <div class="row2"><div class="seg" id="isoSeg" role="group" aria-label="Number of electrons"></div></div>
   <div class="iso" id="iso"></div>
 </section>
 
@@ -455,15 +455,18 @@ function ieBars(e){const v=[e.ie1,e.ie2,e.ie3,e.ie4].filter(x=>x!==null);if(!v.l
   const val=isMain(e)&&e.grp<=13?(e.grp>2?e.grp-10:e.grp):0,sub=['₁','₂','₃','₄'];
   const rows=v.map((x,i)=>`<div><b>IE${sub[i]}</b><i class="${val&&i===val?'core':''}" style="width:${Math.max(2,x/mx*100)}%"></i><span>${x.toLocaleString('en-US')}</span></div>`).join('');
   const note=val&&val<v.length?`<p>The big jump at IE${sub[val]}: ${e.sym} has ${val} valence electron${val>1?'s':''}, so electron ${val+1} must come from a full inner shell.</p>`:'';
-  return`<div class="ies" role="img" aria-label="Successive ionization energies of ${e.name} in kJ/mol: ${v.join(', ')}">${rows}<p>Successive ionization energies, kJ/mol (NIST)</p>${note}</div>`}
+  return`<div class="ies">${rows}<p>Successive ionization energies, kJ/mol (NIST)</p>${note}</div>`}
 function detail(){
   const e=BY[st.sel];const sp2=[{sym:e.sym,q:0,r:e.r}].concat(e.cat.map(i=>({sym:e.sym,q:i.q,r:i.r})),e.an.map(i=>({sym:e.sym,q:i.q,r:i.r})));
   const withR=sp2.filter(x=>x.r);
-  const W=280,sc=Math.min(1,(W-20)/withR.reduce((a,x)=>a+2*x.r*0.4+14,0)),H=withR.length?Math.round(Math.max(...withR.map(x=>x.r))*0.8*sc+44):0;
+  // each species gets a slot as wide as its circle or its label (about 7.6 px a character), whichever is wider, so labels never overlap or get cut off
+  const W=280,lbl=s=>`${s.sym}${s.q?(Math.abs(s.q)>1?Math.abs(s.q):'')+(s.q>0?'+':'−'):''} ${s.r} pm`,slot=(s,k)=>Math.max(2*s.r*0.4*k,lbl(s).length*7.6);
+  let sc=1;while(sc>.3&&withR.reduce((a,s)=>a+slot(s,sc)+14*sc,0)>W-20+14*sc)sc-=.02;
+  const H=withR.length?Math.round(Math.max(...withR.map(x=>x.r))*0.8*sc+44):0;
   let x=10,svg='';
-  withR.forEach((s,i)=>{const rr=s.r*0.4*sc,cx=x+rr;x+=2*rr+14*sc;const fill=s.q>0?'#e0675a':s.q<0?'#1a9c8f':'#7fb0ff';
+  withR.forEach((s,i)=>{const rr=s.r*0.4*sc,w=slot(s,sc),cx=x+w/2;x+=w+14*sc;const fill=s.q>0?'#e0675a':s.q<0?'#1a9c8f':'#7fb0ff';
     svg+=`<circle cx="${cx}" cy="${H-28-rr}" r="${rr}" fill="${fill}" opacity=".9"/><circle cx="${cx-rr*.35}" cy="${H-28-rr*1.35}" r="${rr*.28}" fill="#fff" opacity=".35"/>`+
-    `<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="13" fill="currentColor" font-family="Inter,sans-serif">${s.sym}${s.q?(Math.abs(s.q)>1?Math.abs(s.q):'')+(s.q>0?'+':'−'):''} ${s.r} pm</text>`});
+    `<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="13" fill="currentColor" font-family="Inter,sans-serif">${lbl(s)}</text>`});
   const rows=sp2.map(s=>{const z=isMain(e)?zeff(e.z,s.q):null;let ch='';if(s.q&&e.r&&s.r){const p=Math.round((s.r-e.r)/e.r*100);ch=(p>0?'+':'−')+Math.abs(p)+'% size'}
     return`<b>${sp(s.sym,s.q)}</b><span>${cfgText(e.z,s.q)}</span><span>${z!==null?'Z<sub>eff</sub> '+z:''}${ch?' · '+ch:''}</span>`}).join('');
   const ea=e.ea==='x'?'none (≥ 0)':kj(e.ea);
@@ -474,7 +477,7 @@ function detail(){
   else if(e.grp===18)why='Noble gases have full shells, a high IE and no favorable electron affinity (EA ≥ 0), so they rarely form ions.';
   else why='This element does not form a common simple ion in CHEM 1A, so it is gray in the size, electronegativity, Z<sub>eff</sub> and charge views for ions.';
   $('det').innerHTML=`<h2>${e.name}</h2><p class="meta">${e.sym} · Z = ${e.z} · group ${e.grp}, period ${e.per}</p>
-   ${H?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Atom and ion sizes to scale">${svg}</svg>`:''}
+   ${H?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sizes drawn to scale: ${withR.map(lbl).join(', ')}">${svg}</svg>`:''}
    <div class="sp">${rows}</div>
    ${ieBars(e)}
    <div class="kv"><div>EA (kJ/mol)<b>${ea}</b></div><div>EN<b>${e.en===null?'—':e.en.toFixed(2)}</b></div></div>
@@ -506,7 +509,8 @@ function iso(){
     `<p class="sub" style="flex-basis:100%;text-align:center;margin:0">${isoN} electrons each. Protons go up left to right, so the size goes down. The noble gas with ${isoN} electrons is left out: its radius is measured a different way.</p>`;
 }
 $('isoSeg').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){isoN=+b.dataset.n;iso()}});
-const isoRO=new ResizeObserver(iso);isoRO.observe($('iso'));
+// redraw only when the width changes, and on the next frame: drawing inside the callback changes the box's own height, which made Safari report a ResizeObserver loop error
+let isoW=-1;const isoRO=new ResizeObserver(()=>{const w=$('iso').clientWidth;if(w===isoW)return;isoW=w;requestAnimationFrame(iso)});isoRO.observe($('iso'));
 
 // ---------- quick check ----------
 const POOL=[];EL.filter(e=>isMain(e)&&e.z>2&&e.per<=6).forEach(e=>{if(e.r&&e.grp!==18)POOL.push({e,q:0,r:e.r});e.cat.forEach(i=>POOL.push({e,q:i.q,r:i.r}));e.an.forEach(i=>POOL.push({e,q:i.q,r:i.r}))});
@@ -581,17 +585,18 @@ const FIG={table:fTable,ptgrid:fPtGrid,plot:fPlot};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const SETS={rules:{sub:'Two choices, one rule, made fresh each time from the data on this page. Use the table above if you need it.'},
   exam:{sub:'ACS-style multiple choice on periodic trends from Dr. Dan\'s CHEM 1A final exam bank (the same questions Final Boss uses).',items:null,deck:[],i:0,ok:0,n:0}};
-let src='rules',BQ=null,bDone=false,bTried=false;
+let src='rules',BQ=null,bDone=false,bTried=false,loadTok=0;
 function fromBank(q){const a=q.choices.indexOf(q.answer);if(a<0)return null;const h=q.html||q;return{p:h.prompt,ch:h.choices||q.choices,a,h:h.hint||'',x:h.explain||'',w:h.why||[],f:(q.data&&q.data.f)||[]}}
 function loadExam(){const S=SETS.exam;if(S.items)return Promise.resolve(S.items);
   if(!window.QB)return Promise.resolve(null);
   return QB.get({banks:['final-exam-1a'],skills:['finalexam.1a.periodic']}).then(l=>{S.items=(l||[]).map(fromBank).filter(q=>q&&q.f.every(f=>FIG[f.type]));return S.items.length?S.items:(S.items=null)}).catch(()=>null)}
 function setSrc(k){src=k;document.querySelectorAll('#qsrc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===k));$('qsub').textContent=SETS[k].sub;
   $('qRules').hidden=k!=='rules';$('qBank').hidden=k==='rules';if(k==='rules')return;
-  const S=SETS[k];if(S.deck.length){drawB();return}
+  const S=SETS[k];if(S.deck.length){if(!BQ)drawB();return}   // coming back to the set keeps the question (and its answer state) as it was
   if(k==='exam'){$('bm').textContent='';$('bq').textContent='Loading the questions…';$('bo').innerHTML='';$('bfig').innerHTML='';$('bf').innerHTML='';$('bh').disabled=$('bn').disabled=true;
-    const tryLoad=(n)=>loadExam().then(items=>{if(src!=='exam')return;if(items){S.deck=shuffle(items);S.i=0;$('bh').disabled=$('bn').disabled=false;drawB()}
-      else if(n<10&&!window.QB)setTimeout(()=>tryLoad(n+1),300);
+    const tok=++loadTok;   // only the newest load may draw (the set can be opened again while an earlier load is still running)
+    const tryLoad=(n)=>loadExam().then(items=>{if(src!=='exam'||tok!==loadTok)return;if(items){S.deck=shuffle(items);S.i=0;$('bh').disabled=$('bn').disabled=false;drawB()}
+      else if(!window.QB&&(n<10||(document.readyState!=='complete'&&n<100)))setTimeout(()=>tryLoad(n+1),300);   // qb.js (deferred) may still be downloading on a slow connection
       else{$('bq').innerHTML='The questions could not load (are you offline?). Try the <a href="https://itsdrdan.github.io/finalexam/?course=1A&amp;mode=topic&amp;topic=periodic" target="_blank" rel="noopener">Final Boss periodic trends set</a> instead.'}});
     tryLoad(0);return}
 }
